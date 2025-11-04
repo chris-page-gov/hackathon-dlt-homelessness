@@ -58,28 +58,26 @@ coverage.xml
 # VS Code
 .vscode/
 
-# Devcontainer
-.devcontainer/
+
 
 # dotenv
 .env
 .env.*
 
-# Data and results
-/data/
-!data/docs/
-!data/raw/
-!data/staging/
-*.duckdb
-*.sqlite
-*.db
-*.parquet
-*.feather
-*.arrow
-*.csv
-*.tsv
-*.xlsx
-*.ods
+
+# Data and results (keep folder structure, ignore only generated/processed data files)
+data/**/*.duckdb
+data/**/*.sqlite
+data/**/*.db
+data/**/*.parquet
+data/**/*.feather
+data/**/*.arrow
+data/**/*.csv
+data/**/*.tsv
+data/**/*.xlsx
+data/**/*.ods
+# Allow .gitkeep and all folders
+!data/**/.gitkeep
 
 # Logs
 *.log
