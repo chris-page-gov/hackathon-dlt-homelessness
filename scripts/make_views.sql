@@ -1,0 +1,32 @@
+-- Simple example views. Adjust column names once data is ingested (they vary by release).
+
+-- 1) Rough sleeping per 100k population (requires a population table joined by LA code and year)
+-- CREATE VIEW v_rough_sleeping_rate AS
+-- SELECT rs.la_code,
+--        rs.year,
+--        SUM(rs.count) AS rough_sleepers,
+--        pop.population,
+--        100000.0 * SUM(rs.count) / NULLIF(pop.population, 0) AS rate_per_100k
+-- FROM rough_sleep_snapshot rs
+-- JOIN population pop ON pop.la_code = rs.la_code AND pop.year = rs.year
+-- GROUP BY 1,2,3,4;
+
+-- 2) Temporary accommodation per 1,000 households
+-- CREATE VIEW v_ta_rate AS
+-- SELECT ta.la_code,
+--        ta.period,
+--        ta.ta_households,
+--        hh.households,
+--        1000.0 * ta.ta_households / NULLIF(hh.households, 0) AS ta_per_1000
+-- FROM ta_stock ta
+-- JOIN households hh ON hh.la_code = ta.la_code AND hh.period = ta.period;
+
+-- 3) Possession claims per 10,000 households
+-- CREATE VIEW v_possession_claims_rate AS
+-- SELECT p.la_code,
+--        p.period,
+--        p.claims,
+--        hh.households,
+--        10000.0 * p.claims / NULLIF(hh.households, 0) AS claims_per_10k
+-- FROM possession_claims_la_quarterly p
+-- JOIN households hh ON hh.la_code = p.la_code AND hh.period = p.period;

@@ -1,0 +1,30 @@
+# Maintain the latest release URLs or local file globs here.
+# You can use either http(s) URLs or file paths under ./data/raw
+
+dluhc_homelessness:
+  files: ["data/raw/dluhc/*Detailed_LA*.xlsx", "data/raw/dluhc/*Detailed_LA*.ods"]
+  urls: []  # e.g., "https://assets.publishing.service.gov.uk/.../Detailed_LA_2024_Q1.xlsx"
+
+dluhc_rough_sleeping:
+  files: ["data/raw/rough_sleeping/*.ods", "data/raw/rough_sleeping/*.xlsx"]
+  urls: []  # e.g., "https://assets.publishing.service.gov.uk/.../rough-sleeping-2024-tables.ods"
+
+gla_chain_london:
+  files: ["data/raw/chain/*.ods", "data/raw/chain/*.xlsx"]
+  urls: []  # e.g., "https://data.london.gov.uk/.../chain-annual-tables-2024-25.ods"
+
+ons_rents_affordability:
+  pipr_files: ["data/raw/ons/pipr/*.xlsx", "data/raw/ons/pipr/*.csv"]
+  pipr_urls: []
+  affordability_files: ["data/raw/ons/affordability/*.xlsx", "data/raw/ons/affordability/*.csv"]
+  affordability_urls: []
+
+moj_possessions:
+  files: ["data/raw/moj/*.csv", "data/raw/moj/*.ods"]
+  urls: []
+
+dwp_statxplore:
+  # Example query parameters you can override at runtime if needed
+  hb_dataset: "housing_benefit"
+  uc_he_dataset: "uc_housing_element"
+  geography: "LA"  # target geography aggregation
