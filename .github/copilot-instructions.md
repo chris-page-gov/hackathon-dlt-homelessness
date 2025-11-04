@@ -38,11 +38,26 @@
   - `data/raw/`: Place for manual downloads if not using URLs.
 
 ## Key Workflows
-- **Install:** Use Python 3.10+. Prefer [uv](https://github.com/astral-sh/uv) for fast, reproducible installs:
+- **Install:** Use Python 3.10+. **Always create and use a project-local venv (e.g. `.venv`) inside the repo root to avoid permission issues.**
+- **Package management:** Use [uv](https://github.com/astral-sh/uv) for all dependency installs and upgrades. Do not use system Python or global pip installs.
+
   ```bash
+  python -m venv .venv
+  source .venv/bin/activate
+  pip install -U pip uv
   uv pip install -r requirements.txt
   ```
-  If `uv` is not available, fall back to `pip install -r requirements.txt`.
+
+  If `uv` is not available, fall back to `pip install -r requirements.txt` **inside the venv**.
+# Copilot Instructions for AI Coding Agents
+
+## Devcontainer & Python Environment Best Practices
+
+- **Always use a project-local venv (`.venv`) inside the repo root when working in the devcontainer.**
+- **Never install Python packages globally or outside the venv.**
+- **Always use `uv` for dependency management inside the venv.**
+- The devcontainer is configured to activate `.venv` and install all dependencies with `uv` on creation. If you change dependencies, update `requirements.txt` and re-run the install commands above inside the venv.
+- This avoids all known permission issues and ensures reproducible, isolated environments for all contributors and AI agents.
 - **Configure:** Copy `.env.example` to `.env` and `config/datasets.example.yaml` to `config/datasets.yaml`. Edit as needed.
 - **Run All Pipelines:**
   ```bash

@@ -1,12 +1,14 @@
 {
   "name": "dlt-homelessness-py310",
   "image": "mcr.microsoft.com/devcontainers/python:3.10",
-  "features": {},
-  "postCreateCommand": "pip install uv && uv pip install -r requirements.txt",
+
+  // Always use a project-local venv to avoid permission issues
+  "postCreateCommand": "python -m venv .venv && . .venv/bin/activate && pip install -U pip uv && uv pip install -r requirements.txt",
   "customizations": {
     "vscode": {
       "settings": {
-        "python.defaultInterpreterPath": "/usr/local/bin/python3.10"
+        // Point VS Code to the venv Python
+        "python.defaultInterpreterPath": "/workspaces/hackathon-dlt-homelessness/.venv/bin/python"
       },
       "extensions": [
         "ms-python.python",
@@ -15,5 +17,17 @@
       ]
     }
   },
-  "remoteUser": "vscode"
+  "remoteUser": "vscode",
+  "mounts": [
+    "type=tmpfs,target=/tmp",
+    "type=tmpfs,target=/run",
+    "source=cache-vol,target=/home/vscode/.cache,type=volume"
+  ],
+  "containerEnv": {
+    "TMPDIR": "/tmp",
+    "PIP_CACHE_DIR": "/home/vscode/.cache/pip",
+    "UV_CACHE_DIR": "/home/vscode/.cache/uv",
+    "PYTHONUSERBASE": "/home/vscode/.local"
+  }
 }
+

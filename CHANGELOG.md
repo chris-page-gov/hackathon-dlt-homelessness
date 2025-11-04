@@ -6,4 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Initial changelog created. All future changes should be documented here.
+### Changed
+Switched devcontainer setup to always use a project-local venv (.venv) for Python, even inside the container, to avoid permission issues and ensure reproducible environments.
+Updated documentation in copilot-instructions.md to clarify and reinforce venv and uv usage best practices for both local and container development.
+Ensured devcontainer.json and related setup scripts match documentation and best practices.
+
+### Fixed
+Resolved permission errors during dependency installation by avoiding global/system Python installs in the container.

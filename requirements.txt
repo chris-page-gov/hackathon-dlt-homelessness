@@ -1,4 +1,4 @@
-dlt==0.5.0
+dlt==0.4.8
 pandas>=2.2
 duckdb>=1.0
 pyarrow>=16.1
