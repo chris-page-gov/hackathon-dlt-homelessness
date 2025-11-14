@@ -57,6 +57,23 @@ python scripts/run_all.py --destination postgres --dataset homelessness --db-url
 
 ---
 
+## Presentation tooling
+
+Use the slide generator to turn a timestamped CSV and MP4 into a PowerPoint deck.
+
+```bash
+python presentations/slides_from_mp4.py presentations/assets/Hacking_Homelessness.mp4 presentations/slides.csv presentations/assets/Hacking_Homelessness.pptx
+```
+
+**Requirements**
+- `ffmpeg`/`ffprobe` available on your PATH.
+- CSV columns: `slide`, `timestamp` (`MM:SS` or `HH:MM:SS`), `notes`, optional `title`.
+- Output `.pptx` is written to the path you provide; extracted frames are temporary and cleaned up automatically.
+
+See `presentations/slides-from-mp4.md` for the full specification.
+
+---
+
 ## Repo layout
 
 ```text

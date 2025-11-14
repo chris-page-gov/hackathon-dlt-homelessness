@@ -92,3 +92,7 @@ data/**/*.ods
 
 # Ignore generated config
 config/datasets.yaml
+# Presentation assets (keep structure only)
+presentations/assets/*
+!presentations/assets/.gitkeep
+
